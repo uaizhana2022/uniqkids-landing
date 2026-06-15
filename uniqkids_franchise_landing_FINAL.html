@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uniqkids — Франшиза детского центра</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:   #00A0E3;
+  --green:  #9EC428;
+  --yellow: #FDEC00;
+  --pink:   #E5097F;
+  --blue2:  #2DC0E8;
+  --green2: #7BBF2A;
+  --text:   #2a2a2a;
+  --muted:  #6b7280;
+  --white:  #ffffff;
+  --grad: linear-gradient(90deg, #00A0E3 0%, #9EC428 35%, #FDEC00 65%, #E5097F 100%);
+  --grad-v: linear-gradient(160deg, #00A0E3 0%, #9EC428 40%, #FDEC00 70%, #E5097F 100%);
+  --rad: 20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+
+.rainbow-bar{height:5px;background:var(--grad)}
+
+nav{
+  background:#fff;
+  padding:16px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(0,160,227,0.12);
+  position:sticky;top:0;z-index:100;
+}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-text{font-family:'Nunito',sans-serif;font-size:26px;font-weight:900;letter-spacing:-0.5px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-sub{font-size:10px;color:var(--blue);font-weight:700;letter-spacing:0.5px;text-transform:uppercase;margin-top:-3px}
+.nav-cta{
+  background:var(--grad);color:#fff;border:none;
+  border-radius:50px;padding:11px 28px;
+  font-size:14px;font-weight:800;cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  transition:opacity .2s,transform .2s;
+}
+.nav-cta:hover{opacity:0.88;transform:translateY(-1px)}
+
+.hero{background:#fff;position:relative;overflow:hidden;padding:70px 24px 80px;text-align:center}
+.hero::before{content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:900px;height:900px;border-radius:50%;background:radial-gradient(ellipse, rgba(0,160,227,0.07) 0%, rgba(158,196,40,0.06) 35%, rgba(253,236,0,0.05) 65%, transparent 80%);pointer-events:none}
+.star{position:absolute;opacity:0.18;pointer-events:none}
+.star svg{width:100%;height:100%}
+.s1{width:60px;height:60px;top:60px;left:6%;animation:float1 6s ease-in-out infinite}
+.s2{width:36px;height:36px;top:110px;right:8%;animation:float2 7s ease-in-out infinite}
+.s3{width:48px;height:48px;bottom:80px;left:12%;animation:float1 8s ease-in-out infinite 1s}
+.s4{width:28px;height:28px;top:200px;left:22%;animation:float2 5s ease-in-out infinite 2s}
+.s5{width:52px;height:52px;bottom:100px;right:10%;animation:float1 9s ease-in-out infinite 0.5s}
+.s6{width:20px;height:20px;top:80px;right:25%;animation:float2 6s ease-in-out infinite 1.5s}
+@keyframes float1{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+@keyframes float2{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(10px) rotate(-6deg)}}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,160,227,0.08);border:1.5px solid rgba(0,160,227,0.25);border-radius:50px;padding:7px 20px;font-size:12px;font-weight:800;color:var(--blue);letter-spacing:0.8px;text-transform:uppercase;margin-bottom:28px;font-family:'Nunito',sans-serif}
+.hero-badge span{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+h1{font-family:'Nunito',sans-serif;font-size:clamp(38px,6.5vw,72px);font-weight:900;color:var(--text);line-height:1.1;letter-spacing:-1.5px;margin-bottom:10px}
+h1 .c-blue{color:var(--blue)}
+h1 .c-green{color:var(--green2)}
+h1 .c-yellow{color:#c9aa00}
+h1 .c-pink{color:var(--pink)}
+
+.hero-slogan{font-family:'Nunito',sans-serif;font-size:clamp(16px,2.5vw,22px);font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:20px}
+.hero-sub{font-size:16px;color:var(--muted);max-width:580px;margin:0 auto 44px;line-height:1.75}
+
+.hero-stats{display:flex;gap:0;flex-wrap:wrap;justify-content:center;margin-bottom:44px}
+.hero-stat{padding:16px 32px;text-align:center;position:relative}
+.hero-stat+.hero-stat::before{content:'';position:absolute;left:0;top:20%;height:60%;width:1px;background:rgba(0,160,227,0.2)}
+.hero-stat .n{font-family:'Nunito',sans-serif;font-size:36px;font-weight:900;color:var(--blue);line-height:1}
+.hero-stat:nth-child(2) .n{color:var(--green2)}
+.hero-stat:nth-child(3) .n{color:#c9aa00}
+.hero-stat:nth-child(4) .n{color:var(--pink)}
+.hero-stat .l{font-size:12px;color:var(--muted);margin-top:4px;font-weight:600}
+
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--grad);color:#fff;border:none;border-radius:50px;padding:16px 40px;font-size:16px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:opacity .2s,transform .2s;text-decoration:none;display:inline-block;box-shadow:0 8px 24px rgba(0,160,227,0.25)}
+.btn-primary:hover{opacity:0.9;transform:translateY(-2px)}
+.btn-outline{background:#fff;color:var(--blue);border:2px solid var(--blue);border-radius:50px;padding:14px 32px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-outline:hover{background:rgba(0,160,227,0.06);transform:translateY(-1px)}
+
+section{padding:80px 24px}
+.container{max-width:1080px;margin:0 auto}
+.sec-label{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:12px;font-family:'Nunito',sans-serif}
+.sec-title{font-family:'Nunito',sans-serif;font-size:clamp(28px,3.5vw,42px);font-weight:900;line-height:1.15;letter-spacing:-0.8px;margin-bottom:14px;color:var(--text)}
+.sec-sub{font-size:16px;color:var(--muted);max-width:560px;line-height:1.75}
+.rdiv{height:4px;background:var(--grad);border-radius:4px;margin:0 auto;width:80px;margin-bottom:40px}
+
+.why{background:#fff}
+.why-inner{text-align:center;margin-bottom:56px}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.why-card{background:#fff;border:2px solid rgba(0,160,227,0.12);border-radius:var(--rad);padding:32px 28px;transition:all .25s;position:relative;overflow:hidden}
+.why-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.why-card:nth-child(2)::after{background:linear-gradient(90deg,var(--green),var(--yellow))}
+.why-card:nth-child(3)::after{background:linear-gradient(90deg,var(--yellow),var(--pink))}
+.why-card:nth-child(4)::after{background:linear-gradient(90deg,var(--pink),var(--blue))}
+.why-card:nth-child(5)::after{background:linear-gradient(90deg,var(--blue),var(--green))}
+.why-card:nth-child(6)::after{background:linear-gradient(90deg,var(--green),var(--pink))}
+.why-card:hover::after{transform:scaleX(1)}
+.why-card:hover{border-color:rgba(0,160,227,0.3);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,160,227,0.1)}
+.why-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:18px}
+.ic-blue{background:rgba(0,160,227,0.1)}
+.ic-green{background:rgba(158,196,40,0.12)}
+.ic-yellow{background:rgba(253,236,0,0.15)}
+.ic-pink{background:rgba(229,9,127,0.08)}
+.why-card h3{font-family:'Nunito',sans-serif;font-size:17px;font-weight:800;margin-bottom:8px;letter-spacing:-0.2px}
+.why-card p{font-size:14px;color:var(--muted);line-height:1.7}
+
+.numbers{background:linear-gradient(135deg,#00A0E3 0%,#2DC0E8 30%,#9EC428 65%,#FDEC00 100%);position:relative;overflow:hidden}
+.numbers::before{content:'★ ★ ★ ★ ★ ★ ★ ★';position:absolute;top:20px;left:0;right:0;font-size:80px;color:rgba(255,255,255,0.06);text-align:center;letter-spacing:24px;pointer-events:none}
+.numbers .sec-label{color:rgba(255,255,255,0.8)}
+.numbers .sec-title{color:#fff}
+.numbers .sec-sub{color:rgba(255,255,255,0.8)}
+.numbers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:3px;margin-top:48px;position:relative;z-index:1;border-radius:var(--rad);overflow:hidden}
+.num-card{background:rgba(255,255,255,0.15);padding:36px 24px;text-align:center;transition:background .2s;backdrop-filter:blur(4px)}
+.num-card:hover{background:rgba(255,255,255,0.22)}
+.num-card .big{font-family:'Nunito',sans-serif;font-size:52px;font-weight:900;color:#fff;line-height:1;margin-bottom:8px}
+.num-card .desc{font-size:13px;color:rgba(255,255,255,0.85);line-height:1.5;font-weight:600}
+
+.package{background:#f9feff}
+.package-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:48px}
+.pkg-item{background:#fff;border-radius:var(--rad);padding:24px 22px;display:flex;gap:14px;align-items:flex-start;border:2px solid rgba(0,160,227,0.1);transition:all .2s}
+.pkg-item:hover{border-color:var(--blue);box-shadow:0 8px 24px rgba(0,160,227,0.12);transform:translateY(-2px)}
+.pkg-num{width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;color:#fff}
+.pn-1,.pn-5{background:var(--blue)}
+.pn-2,.pn-6{background:var(--green2)}
+.pn-3,.pn-7{background:#c9aa00}
+.pn-4,.pn-8{background:var(--pink)}
+.pkg-item h4{font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;margin-bottom:4px}
+.pkg-item p{font-size:12px;color:var(--muted);line-height:1.65}
+
+.finance{background:#fff}
+.finance-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px;align-items:start}
+@media(max-width:768px){.finance-wrap{grid-template-columns:1fr}}
+.ftable{border:2px solid rgba(0,160,227,0.15);border-radius:var(--rad);overflow:hidden}
+.ft-row{display:flex;justify-content:space-between;align-items:center;padding:15px 22px;border-bottom:1px solid rgba(0,160,227,0.08)}
+.ft-row:last-child{border-bottom:none;background:rgba(0,160,227,0.05)}
+.ft-label{font-size:14px;color:var(--muted);font-weight:600}
+.ft-val{font-size:14px;font-weight:800;color:var(--blue);font-family:'Nunito',sans-serif}
+.ft-val.big-val{font-size:18px;color:var(--green2)}
+.fcard{border-radius:var(--rad);padding:36px;background:var(--grad-v);color:#fff;position:relative;overflow:hidden}
+.fcard::before{content:'★';font-size:160px;position:absolute;right:-20px;bottom:-30px;opacity:0.1;font-family:'Nunito',sans-serif;line-height:1}
+.fc-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:6px;font-weight:700}
+.fc-big{font-family:'Nunito',sans-serif;font-size:52px;font-weight:900;color:#fff;line-height:1;margin-bottom:4px}
+.fc-sub{font-size:13px;color:rgba(255,255,255,0.75);margin-bottom:28px;font-weight:600}
+.fc-div{height:1px;background:rgba(255,255,255,0.2);margin:20px 0}
+.fc-row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px}
+.fc-row .k{color:rgba(255,255,255,0.7);font-weight:600}
+.fc-row .v{color:#fff;font-weight:800}
+
+.steps{background:#f9feff}
+.steps-list{margin-top:48px;counter-reset:step}
+.step{display:flex;gap:28px;padding:28px 0;border-bottom:2px dashed rgba(0,160,227,0.15);align-items:flex-start}
+.step:last-child{border-bottom:none}
+.step-num{width:52px;height:52px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;font-size:20px;font-weight:900;color:#fff}
+.sn-1{background:var(--blue)}.sn-2{background:var(--green2)}
+.sn-3{background:#c9aa00}.sn-4{background:var(--pink)}
+.step-body h3{font-family:'Nunito',sans-serif;font-size:18px;font-weight:800;margin-bottom:6px;letter-spacing:-0.2px}
+.step-body p{font-size:14px;color:var(--muted);line-height:1.7;max-width:620px}
+
+.form-section{background:var(--grad-v);position:relative;overflow:hidden}
+.form-section::before{content:'★ ✦ ★ ✦ ★ ✦ ★ ✦';position:absolute;top:30px;left:0;right:0;font-size:32px;color:rgba(255,255,255,0.08);text-align:center;letter-spacing:24px;pointer-events:none;font-family:'Nunito',sans-serif}
+.form-wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;position:relative;z-index:1}
+@media(max-width:768px){.form-wrap{grid-template-columns:1fr;gap:40px}}
+.fl .sec-label{color:rgba(255,255,255,0.8)}
+.fl .sec-title{color:#fff}
+.fl .sec-sub{color:rgba(255,255,255,0.75)}
+.form-promises{margin-top:36px;display:flex;flex-direction:column;gap:14px}
+.fp{display:flex;gap:12px;align-items:flex-start}
+.fp-check{width:28px;height:28px;border-radius:8px;flex-shrink:0;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:1px}
+.fp-text{font-size:14px;color:rgba(255,255,255,0.85);line-height:1.55}
+.fp-text strong{color:#fff;display:block;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800}
+
+.form-card{background:#fff;border-radius:24px;padding:38px 34px}
+.form-card h3{font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;margin-bottom:5px;color:var(--text)}
+.fc-sub2{font-size:14px;color:var(--muted);margin-bottom:28px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:11px;font-weight:800;letter-spacing:0.7px;color:var(--text);margin-bottom:6px;text-transform:uppercase;font-family:'Nunito',sans-serif}
+.field input,.field select,.field textarea{width:100%;border:2px solid #e9f0f8;border-radius:12px;padding:12px 16px;font-size:14px;font-family:'Nunito Sans',sans-serif;color:var(--text);transition:all .2s;background:#fff;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,160,227,0.1)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%2300A0E3' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.field textarea{resize:vertical;min-height:80px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.submit-btn{width:100%;background:var(--grad);color:#fff;border:none;border-radius:14px;padding:16px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:opacity .2s,transform .2s;box-shadow:0 8px 20px rgba(0,160,227,0.25);margin-top:6px}
+.submit-btn:hover:not(:disabled){opacity:0.9;transform:translateY(-1px)}
+.submit-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+.form-note{font-size:11px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.6}
+.success-msg{display:none;text-align:center;padding:32px 16px}
+.success-msg .si{font-size:56px;margin-bottom:14px}
+.success-msg h4{font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;margin-bottom:8px;color:var(--blue)}
+.success-msg p{font-size:14px;color:var(--muted);line-height:1.7}
+
+footer{background:#fff;border-top:3px solid;border-image:var(--grad) 1}
+.footer-inner{max-width:1080px;margin:0 auto;padding:36px 24px;text-align:center}
+.footer-logo{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px}
+.footer-logo .fl-text{font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.footer-slogan{font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:var(--blue);margin-bottom:20px;letter-spacing:0.3px}
+.footer-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.footer-links a{font-size:13px;color:var(--muted);text-decoration:none;font-weight:600;transition:color .2s}
+.footer-links a:hover{color:var(--blue)}
+.footer-copy{font-size:11px;color:#c0c8d4;font-weight:600}
+
+#loading-overlay{display:none;position:fixed;inset:0;background:rgba(255,255,255,0.85);z-index:999;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+#loading-overlay.show{display:flex}
+.spinner{width:44px;height:44px;border-radius:50%;border:4px solid rgba(0,160,227,0.2);border-top-color:var(--blue);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lt{font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:var(--blue)}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s,transform .55s}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media(max-width:600px){
+  nav{padding:14px 16px}
+  .hero{padding:50px 16px 60px}
+  .hero-stats{gap:0}
+  .hero-stat{padding:12px 16px}
+  .frow{grid-template-columns:1fr}
+  .form-card{padding:24px 18px}
+  section{padding:60px 16px}
+  .step{flex-direction:column;gap:14px}
+}
+</style>
+</head>
+<body>
+
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div class="lt">Отправляем вашу заявку...</div>
+</div>
+
+<div class="rainbow-bar"></div>
+
+<nav>
+  <div class="logo-wrap">
+    <div>
+      <div class="logo-text">Uniqkids</div>
+      <div class="logo-sub">Детский образовательный центр</div>
+    </div>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">Получить консультацию ★</button>
+</nav>
+
+<section class="hero">
+  <div class="star s1"><svg viewBox="0 0 24 24" fill="#00A0E3"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg></div>
+  <div class="star s2"><svg viewBox="0 0 24 24" fill="#E5097F"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg></div>
+  <div class="star s3"><svg viewBox="0 0 24 24" fill="#9EC428"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg></div>
+  <div class="star s4"><svg viewBox="0 0 24 24" fill="#FDEC00"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg></div>
+  <div class="star s5"><svg viewBox="0 0 24 24" fill="#00A0E3"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg></div>
+  <div class="star s6"><svg viewBox="0 0 24 24" fill="#E5097F"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg></div>
+
+  <div class="hero-badge"><span></span>Франшиза детского центра</div>
+  <h1>
+    <span class="c-blue">Расти</span><span class="c-green">те</span>
+    <span class="c-yellow"> звёздо</span><span class="c-pink">чек</span><br>
+    вместе с нами!
+  </h1>
+  <p class="hero-slogan">★ Открой прибыльный детский центр с поддержкой 11-летнего опыта ★</p>
+  <p class="hero-sub">Присоединяйтесь к сети Uniqkids — авторская методология, готовая система, окупаемость за 9–12 месяцев и личное сопровождение Айжан Уалиевой</p>
+
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="n">11</div><div class="l">лет на рынке</div></div>
+    <div class="hero-stat"><div class="n">2000+</div><div class="l">выпускников</div></div>
+    <div class="hero-stat"><div class="n">9–12</div><div class="l">мес. окупаемость</div></div>
+    <div class="hero-stat"><div class="n">80%</div><div class="l">по рекомендациям</div></div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#form" class="btn-primary" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'});return false">★ Хочу открыть центр</a>
+    <a href="#why" class="btn-outline" onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'});return false">Узнать подробнее</a>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="reveal"><div class="sec-label">Почему Uniqkids</div></div>
+      <div class="reveal d1"><h2 class="sec-title">Всё готово для вашего успеха</h2></div>
+      <div class="reveal d2"><div class="rdiv"></div></div>
+      <div class="reveal d2"><p class="sec-sub" style="margin:0 auto">11 лет мы строили систему — теперь передаём её вам вместе с опытом, знаниями и поддержкой</p></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-icon ic-blue">🚀</div><h3>Быстрый выход в плюс</h3><p>Продай 30 абонементов и выйди в безубыточность. Окупаемость за 9–12 месяцев</p></div>
+      <div class="why-card reveal d1"><div class="why-icon ic-green">📚</div><h3>Авторская методология</h3><p>Развитие детей от 1 до 13 лет с поурочными конспектами, видео и аудио</p></div>
+      <div class="why-card reveal d2"><div class="why-icon ic-yellow">⚙️</div><h3>Готовая система</h3><p>12 процессов, 108 документов, финансовые модели</p></div>
+      <div class="why-card reveal"><div class="why-icon ic-pink">👨‍👩‍👧</div><h3>Гибкий график</h3><p>Совмещай любимое дело и семью. Большинство наших партнёров — мамы</p></div>
+      <div class="why-card reveal d1"><div class="why-icon ic-blue">📈</div><h3>Растущий рынок</h3><p>Нехватка мест в госсадах увеличивает спрос на частные центры</p></div>
+      <div class="why-card reveal d2"><div class="why-icon ic-green">🤝</div><h3>Поддержка 24/7</h3><p>Личное менторство Айжан Уалиевой — основателя сети</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="numbers">
+  <div class="container">
+    <div class="reveal"><div class="sec-label">Uniqkids в цифрах</div></div>
+    <div class="reveal d1"><h2 class="sec-title">Результаты, которые говорят сами за себя</h2></div>
+    <div class="numbers-grid reveal d2">
+      <div class="num-card"><div class="big">11+</div><div class="desc">лет на рынке детского образования</div></div>
+      <div class="num-card"><div class="big">2000+</div><div class="desc">выпускников в лучшие школы</div></div>
+      <div class="num-card"><div class="big">80%</div><div class="desc">клиентов по рекомендациям</div></div>
+      <div class="num-card"><div class="big">85%</div><div class="desc">успешных адаптаций в первый день</div></div>
+      <div class="num-card"><div class="big">90%</div><div class="desc">довольных родителей и детей</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="package">
+  <div class="container">
+    <div class="reveal"><div class="sec-label">Пакет ULTRA</div></div>
+    <div class="reveal d1"><h2 class="sec-title">Что входит во франшизу</h2></div>
+    <div class="reveal d2"><div class="rdiv"></div><p class="sec-sub">Полная информация и поддержка с 0 до 100% запуска</p></div>
+    <div class="package-grid">
+      <div class="pkg-item reveal"><div class="pkg-num pn-1">1</div><div><h4>Карта бизнес-процессов</h4><p>12 процессов в схемах и чек-листах</p></div></div>
+      <div class="pkg-item reveal d1"><div class="pkg-num pn-2">2</div><div><h4>Финансовые показатели</h4><p>Индивидуальный прогноз и безубыточность</p></div></div>
+      <div class="pkg-item reveal d2"><div class="pkg-num pn-3">3</div><div><h4>108 документов</h4><p>Заявления, договоры, инструкции</p></div></div>
+      <div class="pkg-item reveal"><div class="pkg-num pn-4">4</div><div><h4>Маркетинговая стратегия</h4><p>План развития и привлечения клиентов</p></div></div>
+      <div class="pkg-item reveal d1"><div class="pkg-num pn-5">5</div><div><h4>Методологическая база</h4><p>Программа от 1 до 6 лет с видео</p></div></div>
+      <div class="pkg-item reveal d2"><div class="pkg-num pn-6">6</div><div><h4>Помощь с помещением</h4><p>Сопровождение в поиске и ремонте</p></div></div>
+      <div class="pkg-item reveal"><div class="pkg-num pn-7">7</div><div><h4>Поддержка 24/7</h4><p>Помощь с педагогами и клиентами</p></div></div>
+      <div class="pkg-item reveal d1"><div class="pkg-num pn-8">8</div><div><h4>Brandbook</h4><p>Фирменный стиль и логотип</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="finance" id="finance">
+  <div class="container">
+    <div class="reveal"><div class="sec-label">Инвестиции</div></div>
+    <div class="reveal d1"><h2 class="sec-title">Прозрачные условия и реальные цифры</h2></div>
+    <div class="finance-wrap">
+      <div class="ftable reveal">
+        <div class="ft-row"><span class="ft-label">Площадь помещения</span><span class="ft-val">от 100 кв.м</span></div>
+        <div class="ft-row"><span class="ft-label">Штат сотрудников</span><span class="ft-val">5 человек</span></div>
+        <div class="ft-row"><span class="ft-label">Паушальный взнос</span><span class="ft-val">6 000 000 тг</span></div>
+        <div class="ft-row"><span class="ft-label">Инвестиции на старте</span><span class="ft-val">от 10 000 000 тг</span></div>
+        <div class="ft-row"><span class="ft-label">Рентабельность</span><span class="ft-val">20–35%</span></div>
+        <div class="ft-row"><span class="ft-label">Срок окупаемости</span><span class="ft-val">9–12 месяцев</span></div>
+        <div class="ft-row"><span class="ft-label">Роялти (с 3-го месяца)</span><span class="ft-val">1 абонемент/мес</span></div>
+        <div class="ft-row"><span class="ft-label">Точка безубыточности</span><span class="ft-val">30 абонементов</span></div>
+        <div class="ft-row"><span class="ft-label">Чистая прибыль</span><span class="ft-val big-val">800к — 2 млн тг/мес</span></div>
+      </div>
+      <div class="fcard reveal d1">
+        <div class="fc-label">Потенциальный доход</div>
+        <div class="fc-big">2 млн</div>
+        <div class="fc-sub">тенге чистой прибыли в месяц</div>
+        <div class="fc-div"></div>
+        <div class="fc-row"><span class="k">Период открытия</span><span class="v">3 месяца</span></div>
+        <div class="fc-row"><span class="k">Для безубыточности</span><span class="v">30 абонементов</span></div>
+        <div class="fc-row"><span class="k">Средний абонемент</span><span class="v">от 35 000 тг/мес</span></div>
+        <div class="fc-div"></div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;font-weight:600">Индивидуальный расчёт под ваш город — бесплатно ★</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="container">
+    <div class="reveal"><div class="sec-label">Как начать</div></div>
+    <div class="reveal d1"><h2 class="sec-title">4 шага до открытия центра</h2></div>
+    <div class="reveal d2"><div class="rdiv"></div></div>
+    <div class="steps-list">
+      <div class="step reveal"><div class="step-num sn-1">1</div><div class="step-body"><h3>Оставьте заявку</h3><p>Заполните форму ниже — свяжемся в течение 24 часов</p></div></div>
+      <div class="step reveal"><div class="step-num sn-2">2</div><div class="step-body"><h3>Личная встреча с Айжан</h3><p>Основатель лично проведёт консультацию и рассчитает модель под вас</p></div></div>
+      <div class="step reveal"><div class="step-num sn-3">3</div><div class="step-body"><h3>Получение системы</h3><p>Все 108 документов, методология, брендбук и персональный куратор</p></div></div>
+      <div class="step reveal"><div class="step-num sn-4">4</div><div class="step-body"><h3>Открытие центра</h3><p>Через 3 месяца открываетесь. Поддержка 24/7 в первые месяцы</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="form">
+  <div class="container">
+    <div class="form-wrap">
+      <div class="fl">
+        <div class="reveal"><div class="sec-label">Бесплатная консультация</div></div>
+        <div class="reveal d1"><h2 class="sec-title">Рассчитаем план именно для вас</h2></div>
+        <div class="reveal d2"><p class="sec-sub">Оставьте заявку — Айжан свяжется в WhatsApp в течение 24 часов</p></div>
+        <div class="form-promises reveal">
+          <div class="fp"><div class="fp-check">✓</div><div class="fp-text"><strong>Индивидуальный расчёт</strong>Модель под ваш город и бюджет</div></div>
+          <div class="fp"><div class="fp-check">✓</div><div class="fp-text"><strong>Без давления</strong>Ни к чему не обязывает</div></div>
+          <div class="fp"><div class="fp-check">✓</div><div class="fp-text"><strong>Честные ответы</strong>Разберём сомнения открыто</div></div>
+          <div class="fp"><div class="fp-check">✓</div><div class="fp-text"><strong>Быстрый ответ</strong>WhatsApp в течение 24 часов</div></div>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <div class="form-card">
+          <h3>★ Получить консультацию</h3>
+          <p class="fc-sub2">Займёт 2 минуты</p>
+          <form id="lead-form" onsubmit="submitForm(event)">
+            <div class="frow">
+              <div class="field"><label>Ваше имя *</label><input type="text" id="f-name" placeholder="Айжан" required></div>
+              <div class="field"><label>Телефон WhatsApp *</label><input type="tel" id="f-phone" placeholder="+7 700 000 00 00" required></div>
+            </div>
+            <div class="field"><label>Ваш город *</label><input type="text" id="f-city" placeholder="Астана, Алматы, Шымкент..." required></div>
+            <div class="field">
+              <label>Что вас интересует? *</label>
+              <select id="f-interest" required>
+                <option value="">Выберите вариант</option>
+                <option>Хочу купить франшизу Uniqkids</option>
+                <option>Хочу открыть центр под менторством</option>
+                <option>Хочу открыть независимый центр</option>
+                <option>Хочу консультацию по франшизе</option>
+                <option>Пока присматриваюсь, узнать подробнее</option>
+              </select>
+            </div>
+            <div class="frow">
+              <div class="field">
+                <label>Бюджет на старт</label>
+                <select id="f-budget">
+                  <option value="">Выберите</option>
+                  <option>До 10 млн тенге</option>
+                  <option>10–15 млн тенге</option>
+                  <option>Более 15 млн тенге</option>
+                  <option>Хочу понять, сколько нужно</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Ваш возраст</label>
+                <select id="f-age">
+                  <option value="">Не указывать</option>
+                  <option>20–30 лет</option>
+                  <option>30–40 лет</option>
+                  <option>40–50 лет</option>
+                  <option>50+ лет</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label>Комментарий</label><textarea id="f-comment" placeholder="Расскажите о себе..."></textarea></div>
+            <button type="submit" class="submit-btn" id="submit-btn">Отправить заявку ★</button>
+            <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+          </form>
+          <div class="success-msg" id="success-msg">
+            <div class="si">🌟</div>
+            <h4>Заявка принята!</h4>
+            <p>Айжан свяжется с вами в WhatsApp<br>в течение 24 часов.<br><br>Растите звёздочек вместе с нами! ★</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rainbow-bar"></div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><div class="fl-text">Uniqkids</div></div>
+    <div class="footer-slogan">★ Растите звёздочек вместе с нами ★</div>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/uniqkids.franchise/" target="_blank">@uniqkids.franchise</a>
+      <a href="https://www.instagram.com/uniqkids.official/" target="_blank">@uniqkids.official</a>
+      <a href="https://wa.me/77022150449" target="_blank">WhatsApp +7 702 215 04 49</a>
+    </div>
+    <div class="footer-copy">© 2026 Uniqkids. Детский образовательный центр • Астана</div>
+  </div>
+</footer>
+
+<script>
+// 📊 WEBHOOK URL ДЛЯ GOOGLE SHEETS
+const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbx6_YenC4YuZil7OOwrzejJVZU3db4E-VGv1Pg6DRI2FRSAckBsvPr7VBXZle7SBUa9NA/exec';
+
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+async function submitForm(e) {
+  e.preventDefault();
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const city = document.getElementById('f-city').value.trim();
+  const interest = document.getElementById('f-interest').value;
+  const budget = document.getElementById('f-budget').value;
+  const age = document.getElementById('f-age').value;
+  const comment = document.getElementById('f-comment').value.trim();
+  
+  if(!name||!phone||!city||!interest) return;
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Отправляем...';
+  document.getElementById('loading-overlay').classList.add('show');
+
+  const now = new Date();
+  const dateStr = now.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const priority = budget.includes('15')||budget.includes('10–15') ? '🔴 Высокий' : '🟡 Средний';
+
+  const payload = {
+    date: dateStr,
+    name: name,
+    phone: phone,
+    city: city,
+    interest: interest,
+    budget: budget,
+    age: age,
+    comment: comment,
+    source: 'Лендинг сайт',
+    status: '🆕 Новый',
+    priority: priority
+  };
+
+  try {
+    if (WEBHOOK_URL) {
+      const response = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      console.log('Ответ от сервера:', response);
+    } else {
+      console.log('⚠️ Webhook URL не установлен. Данные заявки:',  payload);
+      console.log('📝 Добавьте URL веб-приложения Google Apps Script в переменную WEBHOOK_URL');
+    }
+  } catch(err){
+    console.error('Ошибка при отправке:', err);
+  }
+
+  document.getElementById('loading-overlay').classList.remove('show');
+  document.getElementById('lead-form').style.display='none';
+  document.getElementById('success-msg').style.display='block';
+}
+</script>
+</body>
+</html>
